@@ -1,26 +1,43 @@
-<!DOCTYPE html>
-<html lang="fr">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Lévi-Junior Boubanda · Data Analyst, Data Scientist & Data Engineer</title>
-    <meta name="description" content="Portfolio de Lévi-Junior Boubanda, étudiant Bac+5 IA & Data à Aivancity : projets data analyse, data engineering, machine learning et IA générative. Recherche un stage ou une alternance dès que possible." />
-    <meta name="author" content="Lévi-Junior Boubanda" />
-    <meta name="theme-color" content="#07111f" />
-    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-    <link rel="canonical" href="https://mon-portfolio-nine-lime.vercel.app/" />
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
 
-    <meta property="og:type" content="website" />
-    <meta property="og:locale" content="fr_FR" />
-    <meta property="og:url" content="https://mon-portfolio-nine-lime.vercel.app/" />
-    <meta property="og:title" content="Lévi-Junior Boubanda · Data & IA" />
-    <meta property="og:description" content="Projets data de bout en bout : pipelines Azure, Power BI, machine learning et IA générative. Recherche un stage ou une alternance dès que possible." />
-    <meta property="og:image" content="https://mon-portfolio-nine-lime.vercel.app/photo.jpeg" />
-    <meta name="twitter:card" content="summary" />
-  </head>
-  <body class="bg-[#07111f]">
-    <div id="root"></div>
-    <noscript>Ce portfolio nécessite JavaScript. Contact : leviboubanda07@gmail.com</noscript>
-    <script type="module" src="/src/main.jsx"></script>
-  </body>
-</html>
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; font-family: Inter, ui-sans-serif, system-ui, sans-serif; }
+.text-gradient { background: linear-gradient(90deg, #67e8f9, #a7f3d0, #60a5fa); background-clip: text; -webkit-background-clip: text; color: transparent; }
+::-webkit-scrollbar { width: 10px; }
+::-webkit-scrollbar-track { background: #07111f; }
+::-webkit-scrollbar-thumb { background: #164e63; border: 3px solid #07111f; border-radius: 999px; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { animation: none !important; transition: none !important; } }
+
+/* ---------- Effets de mouvement ---------- */
+@keyframes fade-up { from { opacity: 0; transform: translateY(28px); } to { opacity: 1; transform: none; } }
+@keyframes slide-in { from { opacity: 0; transform: translateX(40px) rotate(2deg); } to { opacity: 1; transform: none; } }
+@keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-12px); } }
+@keyframes drift { 0%, 100% { transform: translate(0, 0) scale(1); } 33% { transform: translate(60px, -40px) scale(1.1); } 66% { transform: translate(-40px, 30px) scale(.95); } }
+@keyframes gradient-pan { 0% { background-position: 0% 50%; } 100% { background-position: 200% 50%; } }
+@keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+@keyframes pulse-ring { 0% { box-shadow: 0 0 0 0 rgba(110, 231, 183, .55); } 100% { box-shadow: 0 0 0 10px rgba(110, 231, 183, 0); } }
+
+.animate-fade-up { opacity: 0; animation: fade-up .8s cubic-bezier(.2, .7, .2, 1) forwards; }
+.animate-slide-in { opacity: 0; animation: slide-in 1s cubic-bezier(.2, .7, .2, 1) .35s forwards; }
+.animate-float { animation: float 6s ease-in-out infinite; }
+.animate-drift { animation: drift 18s ease-in-out infinite; }
+.animate-drift-slow { animation: drift 26s ease-in-out infinite reverse; }
+.animate-pulse-ring { animation: pulse-ring 1.8s ease-out infinite; }
+.text-gradient { background-size: 200% auto; animation: gradient-pan 6s linear infinite; }
+.marquee-track { animation: marquee 35s linear infinite; }
+.marquee:hover .marquee-track { animation-play-state: paused; }
+
+.reveal { opacity: 0; transform: translateY(32px); transition: opacity .8s cubic-bezier(.2, .7, .2, 1), transform .8s cubic-bezier(.2, .7, .2, 1); }
+.reveal.is-visible { opacity: 1; transform: none; }
+
+.spotlight { position: relative; }
+.spotlight::before { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; opacity: 0; transition: opacity .3s;
+  background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), rgba(103, 232, 249, .12), transparent 45%); z-index: 1; }
+.spotlight:hover::before { opacity: 1; }
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-fade-up, .animate-slide-in, .reveal { opacity: 1 !important; transform: none !important; }
+}
